@@ -1,305 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adhikesh M</title>
-    <style>
-        /* --- APPLE-STYLE MINIMALISM --- */
-        :root {
-            --bg-color: #fbfbfd;
-            --text-main: #1d1d1f;
-            --text-muted: #86868b;
-            --accent-blue: #0066cc;
-            --accent-hover: #0077ed;
-            --card-bg: #ffffff;
-            --border-color: rgba(0, 0, 0, 0.05);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* --- NAVIGATION --- */
-        nav {
-            background: rgba(251, 251, 253, 0.8);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            padding: 16px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
-        
-        .logo { 
-            font-weight: 600; 
-            font-size: 20px; 
-            color: var(--text-main); 
-            text-decoration: none; 
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links { display: flex; gap: 30px; }
-        
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 400;
-            opacity: 0.8;
-            transition: opacity 0.2s ease;
-        }
-        
-        .nav-links a:hover { opacity: 1; }
-
-        /* --- MAIN LAYOUT --- */
-        main {
-            margin-top: 80px;
-            padding: 60px 40px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 1000px;
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            margin-bottom: 120px;
-            gap: 60px;
-            animation: fadeUp 1s ease-out;
-        }
-        
-        .hero-text { flex: 1.2; }
-        
-        .hero-text h1 {
-            font-size: 56px;
-            font-weight: 700;
-            letter-spacing: -1.5px;
-            line-height: 1.05;
-            margin-bottom: 24px;
-        }
-        
-        .hero-text p { 
-            font-size: 21px; 
-            color: var(--text-muted); 
-            margin-bottom: 36px; 
-            line-height: 1.5; 
-            font-weight: 400;
-        }
-        
-        .hero-visual { flex: 1; display: flex; justify-content: center; }
-        
-        .profile-img-container {
-            width: 320px; 
-            height: 320px;
-            border-radius: 32px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            background: var(--card-bg);
-        }
-        
-        .profile-img-container img {
-            width: 100%; height: 100%; object-fit: cover;
-        }
-
-        /* --- BUTTONS --- */
-        .btn-group { display: flex; gap: 16px; }
-        
-        .btn {
-            padding: 14px 28px;
-            border-radius: 980px;
-            font-size: 17px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-        }
-        
-        .btn-primary {
-            background-color: var(--accent-blue);
-            color: #ffffff;
-        }
-        
-        .btn-primary:hover { background-color: var(--accent-hover); }
-        
-        .btn-secondary {
-            background-color: rgba(0, 0, 0, 0.05);
-            color: var(--text-main);
-        }
-        
-        .btn-secondary:hover { background-color: rgba(0, 0, 0, 0.1); }
-
-        /* --- SKILLS SECTION --- */
-        .section-title {
-            font-size: 40px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 60px;
-            text-align: center;
-            width: 100%;
-        }
-
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            width: 100%;
-            margin-bottom: 100px;
-        }
-        
-        .skill-card {
-            background: var(--card-bg);
-            padding: 40px 30px;
-            border-radius: 24px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        
-        .skill-card.appear {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .skill-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-        
-        .skill-icon { 
-            font-size: 48px; 
-            margin-bottom: 24px; 
-        }
-        
-        .skill-card h3 { 
-            font-size: 20px; 
-            font-weight: 600;
-            margin-bottom: 12px; 
-        }
-        
-        .skill-card p { 
-            font-size: 15px; 
-            color: var(--text-muted); 
-            line-height: 1.5; 
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 12px;
-            margin-top: auto;
-        }
-
-        /* --- ANIMATIONS & RESPONSIVENESS --- */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 800px) {
-            .hero { flex-direction: column-reverse; text-align: center; gap: 40px; }
-            .hero-text h1 { font-size: 42px; }
-            .hero-text p { font-size: 19px; }
-            .btn-group { justify-content: center; }
-            .profile-img-container { width: 260px; height: 260px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adhikesh M — Freelance Cybersecurity</title>
+<meta name="description" content="Web application testing, network security reviews and software analysis by Adhikesh M. See a sample finding and discuss your project.">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2449ed;--ink:#14161d;--line:#cdcec9;scroll-behavior:smooth}
+body{margin:0;background:#f7f7f2;color:var(--ink);font:17px/1.55 Arial,sans-serif}
+main,nav,footer{width:min(89%,1200px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--blue)}
+nav,footer,.links,.actions,.brand{display:flex;align-items:center;gap:32px}
+nav,footer{justify-content:space-between;padding:24px 0;font-size:15px;font-weight:600}
+nav{border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:21px;letter-spacing:-1px}
+.logo{width:36px;height:36px;background:var(--blue);display:grid;place-items:center;color:white;font:bold 20px monospace;border-radius:9px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:15px 23px;background:var(--blue);color:white;border-radius:100px;font:bold 15px Arial}
+.button:hover{background:#11131b;color:white}
+nav .button{background:var(--ink);padding:12px 20px}
+nav .button:hover{background:var(--blue)}
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:56% 38%;justify-content:space-between;align-items:center;padding:clamp(50px,6vw,90px) 0}
+small{display:flex;gap:12px;align-items:center;color:var(--blue);font:bold 12px/1.5 'Courier New',monospace;letter-spacing:1.4px;text-transform:uppercase}
+small:before{content:'';width:26px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.075em;line-height:.99}
+h1{font-size:clamp(60px,8.3vw,113px);margin:27px 0}
+h1 span{color:var(--blue)}
+p{color:#535661;max-width:50ch}
+.hero p{font-size:clamp(18px,1.55vw,22px);max-width:44ch}
+.actions{margin-top:34px;font-size:15px;font-weight:bold;flex-wrap:wrap;gap:24px}
+.actions a:last-child{border-bottom:1px solid;padding:5px 0}
+figure{margin:0;position:relative}
+.photo{aspect-ratio: .94;overflow:hidden;border-radius:48% 48% 12px 12px;background:#d5dfff}
+img{width:100%;height:100%;object-fit:cover;object-position:center 72%;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;display:block}
+.stamp{position:absolute;left:-9%;bottom:9%;width:29%;transform:rotate(-12deg)}
+h2{font-size:clamp(43px,5vw,72px);margin:20px 0 38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+article{border-top:2px solid;padding-top:22px}
+svg{display:block}
+article svg{width:44px;stroke:var(--blue);stroke-width:1.6;fill:none}
+h3{letter-spacing:-.045em;font-size:25px;margin:22px 0 10px;line-height:1.14}
+.split{display:grid;grid-template-columns:44% 1fr;gap:6%}
+details{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
+summary{cursor:pointer;font-weight:bold}
+details p,.bio p+p{margin-top:16px}
+b{color:var(--ink)}
+#contact{text-align:center}
+#contact small,#contact .actions{justify-content:center}
+#contact p{margin:auto}
+#contact h2{margin-bottom:24px}
+footer{flex-wrap:wrap}
+@media(max-width:760px){
+.links{gap:20px;font-size:14px;order:3;width:100%;justify-content:center}
+nav{flex-wrap:wrap;gap:18px;padding:16px 0}
+.hero,.split,.grid{grid-template-columns:1fr;gap:32px}
+section,.hero{padding:44px 0}
+figure{width:88%;max-width:390px;justify-self:center}
+h1{font-size:14vw;margin:18px 0}
+h2{margin-bottom:18px}
+.actions{gap:16px;margin-top:24px}
+.button{padding:14px 17px;gap:10px}
+footer{gap:14px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@media(max-width:370px){.actions{gap:12px;font-size:14px}.button,nav .button{font-size:14px;padding:12px}.brand{font-size:18px}}
+</style>
 </head>
-<body>
-
-    <nav>
-        <a href="index.html" class="logo">Adhikesh M</a>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
-        </div>
-    </nav>
-
-    <main>
-        <!-- HERO SECTION -->
-        <section class="hero">
-            <div class="hero-text">
-                <h1>Securing the Digital Frontier.</h1>
-                <p>Cybersecurity professional specializing in reverse engineering, penetration testing, and network architecture. Identifying vulnerabilities before they can be exploited.</p>
-                <div class="btn-group">
-                    <a href="projects.html" class="btn btn-primary">View Operations</a>
-                    <a href="about.html" class="btn btn-secondary">System Profile</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="profile-img-container">
-                    <img src="https://github.com/mkadhikesh/mkadhikesh.github.io/blob/main/assets/WhatsApp%20Image%202026-09-06%20at%2012.04.37%20AM.jpeg?raw=true" alt="Adhikesh M Profile Picture">
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS SECTION -->
-        <h2 class="section-title">Core Expertise</h2>
-        <div class="skills-container" id="skillsGrid">
-            <div class="skill-card">
-                <div class="skill-icon">⚙️</div>
-                <h3>Reverse Engineering</h3>
-                <p>Deconstructing software to understand its architecture, uncover undocumented features, and analyze malware behaviors.</p>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">🛡️</div>
-                <h3>Penetration Testing</h3>
-                <p>Simulating real-world cyberattacks to identify and patch system vulnerabilities across web applications and infrastructure.</p>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">🌐</div>
-                <h3>Network Security</h3>
-                <p>Architecting secure communication protocols, monitoring traffic anomalies, and fortifying enterprise network boundaries.</p>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        &copy; 2026 Adhikesh M. All rights reserved.
-    </footer>
-
-    <script>
-        // Subtle scroll animation for skill cards
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('appear');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.skill-card').forEach((card) => {
-            observer.observe(card);
-        });
-    </script>
-</body>
-</html>
+<body id="home">
+<nav aria-label="Main"><a class="brand" href="#home"><span class="logo" aria-hidden="true">&gt;_</span>Adhikesh M</a>
+<div class="links"><a href="#services">Services</a><a href="#work">Sample report</a><a href="#about">About</a></div>
+<a class="button" href="#contact">Get in touch ↗</a></nav>
+<main>
+<section class="hero">
+<div><small>Freelance cybersecurity</small>
+<h1>Adhikesh M<span>.</span></h1>
+<p>I test web apps, review networks and analyze software to help you find security risks and decide what to fix first.</p>
+<div class="actions"><a class="button" href="#contact">Discuss a project ↗</a><a href="#services">Explore services ↓</a></div></div>
+<figure><div class="photo"><img src="assets/WhatsApp%20Image%202026-09-06%20at%2012.04.37%20AM.jpeg" alt="Adhikesh M"></div>
+<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#2449ed"/><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><text fill="white" font-family="monospace" font-size="11" letter-spacing="2"><textPath href="#ring" textLength="275">CYBERSECURITY • CYBERSECURITY • </textPath></text><path d="M60 32L83 41V58Q83 77 60 89Q37 77 37 58V41Z M49 59L57 67L72 51" fill="none" stroke="white" stroke-width="4"/></svg></figure>
+</section>
+<section id="services"><small>Services</small><h2>How I can help</h2>
+<div class="grid">
+<article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="4"/><path d="M3 14H37M8 10h3m2 0h3M16 19l-5 5 5 5m8-10 5 5-5 5"/></svg><h3>Web application testing</h3><p>I review sign-in flows, user permissions and how your app handles data. You get a prioritized list of findings and steps to verify each fix.</p></article>
+<article><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="8" r="5"/><circle cx="8" cy="31" r="5"/><circle cx="32" cy="31" r="5"/><path d="M20 13v7H8v6m12-6h12v6"/></svg><h3>Network security review</h3><p>I map which systems can talk to each other and review access rules. You get recommendations for limiting unnecessary connections.</p></article>
+<article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="3"/><path d="M14 14h12v12H14zM15 3v5m10-5v5M15 32v5m10-5v5M3 15h5m-5 10h5m24-10h5m-5 10h5"/></svg><h3>Reverse engineering</h3><p>I examine software you own or have permission to analyze. You get a walkthrough of its behavior and any unexpected activity I find.</p></article>
+</div></section>
+<section class="split" id="work"><div><small>Sample report</small><h2>From finding<br>to fix</h2><p>This fictional example shows how I’d explain a security issue to your team.</p></div>
+<details open><summary>Former staff retain dashboard access</summary>
+<p><b>Observation</b> &nbsp; A test account could still view customer records after an administrator disabled it.</p>
+<p><b>Impact</b> &nbsp; A former employee with an active session could continue reading private information.</p>
+<p><b>Recommended fix</b> &nbsp; Revoke active sessions when an account is disabled and check account status on each protected request.</p>
+<p><b>Retest</b> &nbsp; Confirm that every signed-in device loses access immediately and that the disabled account cannot sign back in.</p></details></section>
+<section class="split" id="about"><div><small>About me</small><h2>It started<br>with games.</h2></div>
+<div class="bio"><p>I wanted to understand what happened behind the screen when I played a game. That curiosity led me to reverse engineering and eventually to cybersecurity.</p>
+<p>I’m pursuing a BSc in Cybersecurity at Hindusthan College of Arts and Science in Coimbatore. My background also includes a Diploma in Computer Applications.</p>
+<p><b>Tools I use</b><br>Burp Suite, Wireshark, Ghidra, IDA Pro, Python and Bash.</p></div></section>
+<section id="contact"><small>Contact</small><h2>What do you need tested?</h2><p>Tell me about your app, network or software and your preferred timeline. We’ll agree on scope and authorization before testing begins.</p>
+<div class="actions"><a class="button" href="mailto:mkadhikesh@gmail.com?subject=Security%20project%20inquiry">mkadhikesh@gmail.com ↗</a><a href="https://www.linkedin.com/in/adhikesh-m">LinkedIn ↗</a></div></section>
+</main><footer><span>© 2026 Adhikesh M</span><a href="https://github.com/mkadhikesh">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
+</body></html>
