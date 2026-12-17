@@ -67,6 +67,37 @@ footer{gap:14px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 @media(max-width:370px){.actions{gap:12px;font-size:14px}.button,nav .button{font-size:14px;padding:12px}.brand{font-size:18px}}
+
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+@keyframes arrive{from{opacity:0;translate:0 16px}}
+@keyframes rotateType{to{transform:rotate(360deg)}}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+nav,.hero>div>*,figure{animation:arrive .64s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.08s}
+.hero p,figure{animation-delay:.16s}
+.hero .actions{animation-delay:.24s}
+.stamp text{transform-origin:60px 60px;animation:rotateType 32s linear infinite}
+.stamp{transform:rotate(0)}
+@supports(animation-timeline:scroll()){
+body:before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--blue);transform-origin:left;z-index:5;animation:progress linear both;animation-timeline:scroll()}
+}
+a,summary,article,article svg,.photo img,.logo{transition:scale .24s,translate .28s,color .2s,background-color .2s,rotate .3s}
+a,summary{touch-action:manipulation}
+a:active,summary:active{scale:.95}
+@media(hover:hover){
+.button:hover{translate:0 -3px}
+.brand:hover .logo{rotate:-9deg}
+figure:hover img{scale:1.04}
+article:hover{translate:0 -5px}
+article:hover svg{rotate:-6deg;scale:1.12}
+.links a:hover,footer a:hover{translate:0 -2px}
+}
+@supports(interpolate-size:allow-keywords){
+details::details-content{interpolate-size:allow-keywords;height:0;overflow:clip;opacity:0;transition:height .35s ease,opacity .3s,content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+}
+}
 </style>
 </head>
 <body id="home">
@@ -101,4 +132,35 @@ footer{gap:14px;font-size:13px}
 <section id="contact"><small>Contact</small><h2>What do you need tested?</h2><p>Tell me about your app, network or software and your preferred timeline. We’ll agree on scope and authorization before testing begins.</p>
 <div class="actions"><a class="button" href="mailto:mkadhikesh@gmail.com?subject=Security%20project%20inquiry">mkadhikesh@gmail.com ↗</a><a href="https://www.linkedin.com/in/adhikesh-m">LinkedIn ↗</a></div></section>
 </main><footer><span>© 2026 Adhikesh M</span><a href="https://github.com/mkadhikesh">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const ease = 'cubic-bezier(.2,.75,.2,1)';
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      reveal.unobserve(el);
+      if (reduced.matches) continue;
+      const delay = el.matches('article') ? [...el.parentElement.children].indexOf(el)*75 : 0;
+      el.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],
+        {duration:570,delay,easing:ease,fill:'backwards'});
+    }
+  }, {threshold:.06});
+  document.querySelectorAll('#services small,#services h2,article,.split>*,#contact>*,footer').forEach(el=>reveal.observe(el));
+  document.addEventListener('click', event => {
+    if (reduced.matches) return;
+    const target = event.target.closest('a,summary');
+    if (target) target.animate([{scale:'.96'},{scale:'1.025'},{scale:'1'}],{duration:310,easing:ease});
+    if (!event.detail) return;
+    const ring = document.createElement('span');
+    ring.setAttribute('aria-hidden','true');
+    ring.style.cssText = 'box-sizing:border-box;position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);background:#4167ff26;pointer-events:none;z-index:10;translate:-50% -50%';
+    ring.style.left = Math.max(19,Math.min(document.documentElement.clientWidth-19,event.pageX))+'px';
+    ring.style.top = Math.max(19,Math.min(document.documentElement.scrollHeight-19,event.pageY))+'px';
+    document.body.append(ring);
+    ring.animate([{scale:.18,opacity:.95},{scale:1,opacity:0}],{duration:420,easing:'ease-out'}).onfinish = ()=>ring.remove();
+  });
+}
+</script>
 </body></html>
